@@ -226,6 +226,42 @@
 
   <hr class="section-divider reveal-bounce" />
 
+  <!-- Motion Graphics Showcase Section -->
+  <section id="motion-graphics" class="portfolio motion-section">
+    <h2 class="reveal-bounce">Motion Graphics</h2>
+    <div class="motion-stack">
+
+      <div class="card motion-rect-card reveal-bounce">
+        <div class="thumb video-thumb">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="videos/connecting%20networks.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="motion-meta">
+          <h3>Connecting Networks</h3>
+          <p>Motion Graphics Animation</p>
+        </div>
+      </div>
+
+      <div class="card motion-rect-card reveal-bounce">
+        <div class="thumb video-thumb">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="videos/Negosiofy.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="motion-meta">
+          <h3>Negosiofy</h3>
+          <p>Brand &amp; Motion Edit</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider reveal-bounce" />
+
   <!-- Contact Section -->
   <section id="contact" class="contact reveal-bounce">
     <h2>Contact Me</h2>
@@ -280,6 +316,49 @@
 
     if (tabWork) tabWork.addEventListener('click', () => switchResumeTab('work'));
     if (tabEducation) tabEducation.addEventListener('click', () => switchResumeTab('education'));
+
+    // Motion Graphics: Scroll Autoplay (Muted) + Click Restart from Start
+    const motionVideos = document.querySelectorAll('.video-thumb video');
+
+    if (motionVideos.length > 0) {
+      motionVideos.forEach((video) => {
+        video.dataset.previewMode = 'true';
+
+        video.addEventListener('pointerdown', () => {
+          if (video.dataset.previewMode === 'true') {
+            video.dataset.previewMode = 'false';
+            video.muted = false;
+            video.loop = false;
+            video.currentTime = 0;
+            video.play().catch(() => {});
+          }
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const videoObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const vid = entry.target;
+              if (entry.isIntersecting) {
+                if (vid.dataset.previewMode === 'true') {
+                  vid.muted = true;
+                  vid.play().catch(() => {});
+                }
+              } else {
+                vid.pause();
+                if (vid.dataset.previewMode === 'true') {
+                  vid.currentTime = 0;
+                }
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+
+        motionVideos.forEach((vid) => videoObserver.observe(vid));
+      }
+    }
 
     // Scroll Fade Bounce Reveal
     const bounceItems = document.querySelectorAll('.reveal-bounce');

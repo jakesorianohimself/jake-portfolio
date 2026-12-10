@@ -544,6 +544,28 @@ body.dark-mode .resume-tab.active {
   gap: 26px;
 }
 
+/* Stacked Rectangle Rows for Motion Graphics (Desktop & Phone) */
+.motion-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.motion-rect-card {
+  width: 100%;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.motion-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-blue);
@@ -574,6 +596,12 @@ body.dark-mode .resume-tab.active {
   margin-bottom: 14px;
 }
 
+/* YouTube / Widescreen 16:9 Landscape Container for Motion Graphics */
+.motion-section .video-thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+}
+
 .thumb img {
   width: 100%;
   height: 100%;
@@ -584,6 +612,19 @@ body.dark-mode .resume-tab.active {
 
 .card:hover .thumb img {
   transform: scale(1.04);
+}
+
+.video-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background-color: var(--bg-viewer);
+  cursor: pointer;
+}
+
+.card:hover .video-thumb video {
+  transform: none;
 }
 
 .badge {
@@ -830,6 +871,7 @@ footer {
 #resume,
 #tools,
 #work,
+#motion-graphics,
 #contact {
   scroll-margin-top: 85px;
 }
@@ -898,93 +940,68 @@ footer {
 /* Mobile Adjustments */
 @media (max-width: 600px) {
   .purple-banner {
-    padding-top: 96px;
-    padding-bottom: 68px;
+    padding-top: 68px;
+    padding-bottom: 72px;
   }
 
   .navbar {
-    padding: 10px 10px;
-    flex-direction: column;
-    gap: 6px;
+    padding: 12px 5%;
   }
 
   .logo {
-    font-size: 0.72rem;
-    letter-spacing: 1px;
-    white-space: nowrap;
-  }
-
-  .navbar nav {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0;
-    width: 100%;
-    overflow: hidden;
+    font-size: 0.82rem;
+    letter-spacing: 1.2px;
   }
 
   .navbar nav a {
-    margin: 0 0 0 7px;
-    font-size: 0.7rem;
-    white-space: nowrap;
-  }
-
-  .navbar nav a:first-child {
-    margin-left: 0;
+    margin-left: 10px;
+    font-size: 0.78rem;
   }
 
   .navbar nav a[href="#contact"]::after {
-    content: "";
-    display: inline-block;
-    width: 1px;
-    height: 12px;
-    margin-left: 7px;
-    background-color: rgba(255, 255, 255, 0.35);
+    height: 14px;
+    margin-left: 10px;
   }
 
-  .navbar nav .theme-switch {
-    margin: 0 0 0 7px;
-    width: 30px;
-    height: 17px;
-    flex-shrink: 0;
+  .theme-switch {
+    width: 38px;
+    height: 21px;
+    margin-left: 10px;
   }
 
-  .navbar nav .theme-switch .switch-knob {
-    top: 1.5px;
-    left: 1.5px;
-    width: 12px;
-    height: 12px;
+  .theme-switch .switch-knob {
+    width: 15px;
+    height: 15px;
   }
 
-  body.dark-mode .navbar nav .theme-switch .switch-knob {
-    transform: translateX(13px);
-  }
-
-  .resume-tablist {
-    grid-template-columns: 1fr;
+  body.dark-mode .theme-switch .switch-knob {
+    transform: translateX(17px);
   }
 
   .hero-content {
-    padding-top: 36px;
+    padding: 40px 16px 8px;
   }
 
   .hero-bio {
     font-size: 0.96rem;
-    line-height: 1.72;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
   }
 
-  .modal-content {
+  .portfolio,
+  .about,
+  .resume-section,
+  .tools,
+  .contact {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .resume-tab {
+    padding: 10px 10px;
+    font-size: 0.84rem;
+  }
+
+  .motion-rect-card {
     padding: 12px;
-  }
-
-  .modal-viewer {
-    height: 52vh;
-  }
-
-  .nav-btn {
-    width: 36px;
-    height: 36px;
   }
 }
