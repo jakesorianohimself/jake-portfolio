@@ -20,15 +20,18 @@ const modalImage = document.getElementById("modalImage");
 const modalCounter = document.getElementById("modalCounter");
 const thumbStrip = document.getElementById("thumbStrip");
 
-esportsWorks.forEach((src, index) => {
-  const img = document.createElement("img");
-  img.src = src;
-  img.alt = `Esports Artwork ${index + 1}`;
-  img.onclick = () => showSlide(index);
-  thumbStrip.appendChild(img);
-});
+if (modal && modalImage && modalCounter && thumbStrip) {
+  esportsWorks.forEach((src, index) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = `Esports Artwork ${index + 1}`;
+    img.onclick = () => showSlide(index);
+    thumbStrip.appendChild(img);
+  });
+}
 
 function openEsportsGallery(index = 0) {
+  if (!modal) return;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -36,12 +39,14 @@ function openEsportsGallery(index = 0) {
 }
 
 function closeEsportsGallery() {
+  if (!modal) return;
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
 
 function showSlide(index) {
+  if (!modalImage || !modalCounter || !thumbStrip) return;
   if (index < 0) index = esportsWorks.length - 1;
   if (index >= esportsWorks.length) index = 0;
   currentIndex = index;
@@ -63,18 +68,20 @@ function changeSlide(step) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (!modal.classList.contains("open")) return;
+  if (!modal || !modal.classList.contains("open")) return;
   if (e.key === "ArrowRight") changeSlide(1);
   if (e.key === "ArrowLeft") changeSlide(-1);
   if (e.key === "Escape") closeEsportsGallery();
 });
 
-let touchStartX = 0;
-modalImage.addEventListener("touchstart", (e) => {
-  touchStartX = e.changedTouches[0].screenX;
-});
-modalImage.addEventListener("touchend", (e) => {
-  const touchEndX = e.changedTouches[0].screenX;
-  if (touchStartX - touchEndX > 40) changeSlide(1);
-  if (touchEndX - touchStartX > 40) changeSlide(-1);
-});
+if (modalImage) {
+  let touchStartX = 0;
+  modalImage.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+  modalImage.addEventListener("touchend", (e) => {
+    const touchEndX = e.changedTouches[0].screenX;
+    if (touchStartX - touchEndX > 40) changeSlide(1);
+    if (touchEndX - touchStartX > 40) changeSlide(-1);
+  });
+}

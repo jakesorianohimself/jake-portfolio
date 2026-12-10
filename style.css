@@ -40,7 +40,9 @@ body.dark-mode {
   --ambient-glow-2: rgba(125, 211, 252, 0.13);
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
