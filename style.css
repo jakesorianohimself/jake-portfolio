@@ -198,33 +198,6 @@ body.dark-mode .theme-switch .switch-knob {
   background-color: #60a5fa;
 }
 
-/* Header Back-to-Top Button (Visible Only When Scrolled Down) */
-.header-back-btn {
-  display: none;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  margin-left: 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(147, 197, 253, 0.45);
-  background-color: rgba(37, 99, 235, 0.22);
-  color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.header-back-btn:hover {
-  background-color: var(--accent-blue);
-  border-color: #93c5fd;
-  transform: translateY(-1px);
-}
-
-body.scrolled-down .header-back-btn {
-  display: inline-flex;
-}
-
 /* Hero Display Title */
 .hero-content {
   text-align: center;
@@ -945,12 +918,6 @@ footer {
 
   .resume-tablist {
     grid-template-columns: 1fr;
-  }
-
-  .header-back-btn {
-    margin-left: 8px;
-    padding: 5px 10px;
-    font-size: 0.78rem;
   }
 
   .hero-content {
