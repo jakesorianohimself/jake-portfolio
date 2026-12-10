@@ -24,7 +24,6 @@
         <button type="button" id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="Toggle Dark and Light Mode">
           <span class="switch-knob"></span>
         </button>
-        <a href="#top" id="header-back-btn" class="header-back-btn" aria-label="Back to top">&uarr; Back</a>
       </nav>
     </div>
 
@@ -215,15 +214,6 @@
       applyTheme(nextIsDark);
       localStorage.setItem('portfolio-theme', nextIsDark ? 'dark' : 'light');
     });
-
-    // Show Back Button in Header When Scrolled Down Past Banner
-    const bannerEl = document.querySelector('.purple-banner');
-    function updateHeaderBackBtn() {
-      const threshold = bannerEl ? bannerEl.offsetHeight - 80 : 320;
-      document.body.classList.toggle('scrolled-down', window.scrollY > threshold);
-    }
-    window.addEventListener('scroll', updateHeaderBackBtn, { passive: true });
-    updateHeaderBackBtn();
 
     // Resume Tabs (Work / Education)
     const tabWork = document.getElementById('tab-work');
