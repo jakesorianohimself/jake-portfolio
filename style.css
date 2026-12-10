@@ -871,51 +871,61 @@ footer {
 /* Mobile Adjustments */
 @media (max-width: 600px) {
   .purple-banner {
-    padding-top: 94px;
+    padding-top: 96px;
     padding-bottom: 68px;
   }
 
   .navbar {
-    padding: 12px 5%;
+    padding: 12px 4%;
     flex-direction: column;
     gap: 8px;
   }
 
   .logo {
-    font-size: 0.82rem;
-    letter-spacing: 1.5px;
+    font-size: 0.78rem;
+    letter-spacing: 1.4px;
+    white-space: nowrap;
   }
 
   .navbar nav {
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 6px;
+    align-items: center;
+    gap: 0;
+    width: 100%;
   }
 
   .navbar nav a {
-    margin: 0 8px;
-    font-size: 0.85rem;
+    margin-left: 10px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .navbar nav a:first-child {
+    margin-left: 0;
   }
 
   .navbar nav a[href="#contact"]::after {
-    height: 16px;
-    margin-left: 14px;
+    height: 13px;
+    margin-left: 8px;
   }
 
   .theme-switch {
-    margin-left: 14px;
-    width: 40px;
-    height: 22px;
+    margin-left: 8px;
+    width: 34px;
+    height: 19px;
+    flex-shrink: 0;
   }
 
   .theme-switch .switch-knob {
-    top: 2px;
+    top: 1.5px;
     left: 2px;
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
   }
 
   body.dark-mode .theme-switch .switch-knob {
-    transform: translateX(18px);
+    transform: translateX(15px);
   }
 
   .resume-tablist {
