@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christan Jake Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- Purple Glow Banner + Navbar + Intro -->
+  <header class="purple-banner">
+    <div class="navbar">
+      <a href="#top" class="logo">CHRISTAN JAKE PORTFOLIO</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#resume">Resume</a>
+        <a href="#tools">Tools</a>
+        <a href="#work">Gallery</a>
+        <a href="#contact">Contact</a>
+        <button type="button" id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="Toggle Dark and Light Mode">
+          <span class="switch-knob"></span>
+        </button>
+        <a href="#top" id="header-back-btn" class="header-back-btn" aria-label="Back to top">&uarr; Back</a>
+      </nav>
+    </div>
+
+    <div class="hero-content">
+      <h1 class="display-title">
+        <span class="line-top">Christan Jake</span>
+        <span class="line-bottom">Portfolio</span>
+      </h1>
+      <p class="hero-bio">
+        Graphic designer and video editor for the Universidad de Dagupan Esports varsity team, and former graphic designer at Makerspace Innovhub.
+      </p>
+      <a href="#work" class="btn">View My Work</a>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="about reveal-bounce">
+    <div class="about-layout">
+      <div class="about-photo">
+        <img src="images/me.jpg" alt="Christan Jake Soriano Graduation Photo" />
+      </div>
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p class="intro-line">I am Christan Jake Soriano, an Information Technology graduate from Universidad de Dagupan and I am based in Mapandan, Pangasinan, Philippines.</p>
+        <p class="intro-line">I create branding and advertising graphics, along with video editing and motion graphics to help brands and creators communicate effectively.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education Section (Between About Me and Editing Tools) -->
+  <section id="resume" class="resume-section reveal-bounce">
+    <h2>Experience &amp; education.</h2>
+
+    <div class="resume-tabs-shell">
+      <div class="resume-tablist" role="tablist" aria-label="Resume sections">
+        <button type="button" id="tab-work" class="resume-tab active" role="tab" aria-selected="true" aria-controls="panel-work">
+          <span>&lt;/&gt;</span>
+          <span>Work</span>
+        </button>
+        <button type="button" id="tab-education" class="resume-tab" role="tab" aria-selected="false" aria-controls="panel-education">
+          <span>&#128214;</span>
+          <span>Education</span>
+        </button>
+      </div>
+
+      <!-- Work Panel -->
+      <div id="panel-work" class="resume-panel active" role="tabpanel" aria-labelledby="tab-work">
+        <div class="resume-list">
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <h3>Lead Graphic Artist &amp; Video Editor</h3>
+              <span class="resume-period">2023 &ndash; Present</span>
+            </div>
+            <p class="resume-org">Universidad de Dagupan Esports</p>
+            <p class="resume-desc">Designed varsity matchday posters, roster graphics, and promotional edits for esports campaigns.</p>
+          </div>
+
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <h3>Graphic Designer</h3>
+              <span class="resume-period">Previous Role</span>
+            </div>
+            <p class="resume-org">Makerspace Innovhub</p>
+            <p class="resume-desc">Created visual assets and branding materials for community initiatives, events, and promotional posts.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education Panel -->
+      <div id="panel-education" class="resume-panel" role="tabpanel" aria-labelledby="tab-education">
+        <div class="resume-list">
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <h3>Bachelor of Science in Information Technology</h3>
+              <span class="resume-period">Graduate</span>
+            </div>
+            <p class="resume-org">Universidad de Dagupan</p>
+            <p class="resume-desc">Completed coursework and projects in information technology, digital media, and system development.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editing Tools Section -->
+  <section id="tools" class="tools">
+    <h2 class="reveal-bounce">Editing Tools</h2>
+
+    <div class="tools-groups">
+      <!-- Photo Editing Tools -->
+      <div class="tool-category reveal-bounce">
+        <h3>Photo Editing Tools</h3>
+        <div class="tool-list">
+          <div class="tool-item">
+            <img src="images/logo%201.png" alt="Photoshop PS Logo" />
+            <span>Adobe Photoshop</span>
+          </div>
+          <div class="tool-item">
+            <img src="images/logo%204.png" alt="Canva Logo" />
+            <span>Canva</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Editing Tools -->
+      <div class="tool-category reveal-bounce">
+        <h3>Video Editing Tools</h3>
+        <div class="tool-list">
+          <div class="tool-item">
+            <img src="images/logo%202.png" alt="After Effects AE Logo" />
+            <span>Adobe After Effects</span>
+          </div>
+          <div class="tool-item">
+            <img src="images/logo%203.png" alt="Premiere Pro PR Logo" />
+            <span>Adobe Premiere Pro</span>
+          </div>
+          <div class="tool-item">
+            <img src="images/logo%205.webp" alt="CapCut Logo" />
+            <span>CapCut</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Gallery -->
+  <section id="work" class="portfolio">
+    <h2 class="reveal-bounce">Christan's Gallery</h2>
+    <div class="grid">
+
+      <!-- Card 1: Opens New Page esports.html -->
+      <a href="esports.html" class="card card-link reveal-bounce">
+        <div class="thumb">
+          <img src="images/work1.jpg" alt="Esports & Varsity Graphics" />
+        </div>
+        <h3>Esports &amp; Varsity Graphics</h3>
+        <p>Universidad de Dagupan Esports</p>
+      </a>
+
+      <!-- Card 2 -->
+      <div class="card reveal-bounce">
+        <div class="thumb">
+          <div class="placeholder">Coming Soon</div>
+        </div>
+        <h3>Brand &amp; Creative Visuals</h3>
+        <p>Makerspace Innovhub &amp; Campaigns</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card reveal-bounce">
+        <div class="thumb">
+          <div class="placeholder">Coming Soon</div>
+        </div>
+        <h3>Video &amp; Motion Edits</h3>
+        <p>Promotional &amp; Social Content</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact reveal-bounce">
+    <h2>Contact Me</h2>
+    <p class="plain-info">
+      Gmail: thechristangallery@gmail.com<br />
+      Facebook: Christan Soriano<br />
+      Phone Number: 09765643849
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Christan Jake Portfolio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('portfolio-theme');
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark-mode', isDark);
+      toggleBtn.setAttribute('aria-checked', String(isDark));
+    }
+
+    applyTheme(savedTheme === 'dark');
+
+    toggleBtn.addEventListener('click', () => {
+      const nextIsDark = !document.body.classList.contains('dark-mode');
+      applyTheme(nextIsDark);
+      localStorage.setItem('portfolio-theme', nextIsDark ? 'dark' : 'light');
+    });
+
+    // Show Back Button in Header When Scrolled Down Past Banner
+    const bannerEl = document.querySelector('.purple-banner');
+    function updateHeaderBackBtn() {
+      const threshold = bannerEl ? bannerEl.offsetHeight - 80 : 320;
+      document.body.classList.toggle('scrolled-down', window.scrollY > threshold);
+    }
+    window.addEventListener('scroll', updateHeaderBackBtn, { passive: true });
+    updateHeaderBackBtn();
+
+    // Resume Tabs (Work / Education)
+    const tabWork = document.getElementById('tab-work');
+    const tabEducation = document.getElementById('tab-education');
+    const panelWork = document.getElementById('panel-work');
+    const panelEducation = document.getElementById('panel-education');
+
+    function switchResumeTab(activeTab) {
+      const isWork = activeTab === 'work';
+      tabWork.classList.toggle('active', isWork);
+      tabEducation.classList.toggle('active', !isWork);
+      tabWork.setAttribute('aria-selected', String(isWork));
+      tabEducation.setAttribute('aria-selected', String(!isWork));
+      panelWork.classList.toggle('active', isWork);
+      panelEducation.classList.toggle('active', !isWork);
+    }
+
+    tabWork.addEventListener('click', () => switchResumeTab('work'));
+    tabEducation.addEventListener('click', () => switchResumeTab('education'));
+
+    // Scroll Fade Bounce Reveal
+    const bounceItems = document.querySelectorAll('.reveal-bounce');
+    const bounceObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            bounceObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    bounceItems.forEach((el) => bounceObserver.observe(el));
+  </script>
+
+</body>
+</html>
