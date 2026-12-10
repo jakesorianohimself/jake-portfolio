@@ -391,11 +391,20 @@ body.dark-mode .theme-switch .switch-knob {
   background-color: var(--bg-thumb);
 }
 
+/* Active Resume Tab - Light Mode (Navy shape, White text) */
 .resume-tab.active {
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  border-color: var(--border-blue);
-  box-shadow: 0 4px 12px rgba(15, 41, 107, 0.08);
+  background-color: #071330;
+  color: #ffffff;
+  border-color: #071330;
+  box-shadow: 0 4px 12px rgba(7, 19, 48, 0.22);
+}
+
+/* Active Resume Tab - Dark Mode (White shape, Navy text) */
+body.dark-mode .resume-tab.active {
+  background-color: #ffffff;
+  color: #071330;
+  border-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(2, 8, 23, 0.45);
 }
 
 .resume-panel {
