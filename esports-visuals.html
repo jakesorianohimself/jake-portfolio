@@ -83,13 +83,60 @@
     });
 
     const artworks = [
-      { title: 'LET THE WORLD SEE US', category: 'Esports Posters & Visuals · M7 World Championship', src: 'esports%20visuals/LET%20THE%20WORLD%20SEE%20US.jpg' },
-      { title: 'THUNDER FLASH SELENA', category: 'Esports Posters & Visuals · Tournament Poster', src: 'esports%20visuals/SELENA.jpg' },
-      { title: 'LIGHT CHASER BEATRIX', category: 'Esports Posters & Visuals · M4 Character Visual', src: 'esports%20visuals/BEATRIX_2.jpg' },
-      { title: 'BENEDETTA (V2)', category: 'Esports Posters & Visuals · Character Poster', src: 'esports%20visuals/BENEDETTA%20V2.jpg' },
-      { title: 'BENEDETTA · SECRET GALLERY', category: 'Esports Posters & Visuals · Character Visual', src: 'esports%20visuals/Benedetta.jpg' },
-      { title: 'HANABI', category: 'Esports Posters & Visuals · Character Visual', src: 'esports%20visuals/IMG_2848.JPG' }
+      {
+        title: 'LET THE WORLD SEE US',
+        category: 'Esports Posters & Visuals · M7 World Championship',
+        src: 'esports%20visuals/LET%20THE%20WORLD%20SEE%20US.jpg',
+        fallbacks: ['esports visuals/LET THE WORLD SEE US.jpg']
+      },
+      {
+        title: 'THUNDER FLASH SELENA',
+        category: 'Esports Posters & Visuals · Tournament Poster',
+        src: 'esports%20visuals/SELENA.jpg',
+        fallbacks: ['esports%20visuals/selena.jpg']
+      },
+      {
+        title: 'LIGHT CHASER BEATRIX',
+        category: 'Esports Posters & Visuals · M4 Character Visual',
+        src: 'esports%20visuals/beatrix.jpg',
+        fallbacks: [
+          'esports%20visuals/BEATRIX.jpg',
+          'esports%20visuals/Beatrix.jpg',
+          'esports%20visuals/BEATRIX_2.jpg',
+          'esports%20visuals/esports%2520visualsBEATRIX.jpg'
+        ]
+      },
+      {
+        title: 'BENEDETTA (V2)',
+        category: 'Esports Posters & Visuals · Character Poster',
+        src: 'esports%20visuals/BENEDETTA%20V2.jpg',
+        fallbacks: ['esports%20visuals/benedetta%20v2.jpg']
+      },
+      {
+        title: 'BENEDETTA · SECRET GALLERY',
+        category: 'Esports Posters & Visuals · Character Visual',
+        src: 'esports%20visuals/Benedetta.jpg',
+        fallbacks: ['esports%20visuals/BENEDETTA.jpg']
+      },
+      {
+        title: 'HANABI',
+        category: 'Esports Posters & Visuals · Character Visual',
+        src: 'esports%20visuals/IMG_2848.JPG',
+        fallbacks: ['esports%20visuals/IMG_2848.jpg']
+      }
     ];
+
+    function attachImageFallback(imgEl, item) {
+      const candidates = [item.src, ...(item.fallbacks || [])];
+      let attempt = 0;
+
+      imgEl.addEventListener('error', () => {
+        attempt += 1;
+        if (attempt < candidates.length) {
+          imgEl.src = candidates[attempt];
+        }
+      });
+    }
 
     const gridEl = document.getElementById('esports-visuals-grid');
     const modalEl = document.getElementById('lightbox-modal');
@@ -109,13 +156,26 @@
       artworks.forEach((item, index) => {
         const card = document.createElement('div');
         card.className = 'card clickable-card';
-        card.innerHTML = `
-          <div class="thumb">
-            <img src="${item.src}" alt="${item.title}" loading="lazy" />
-          </div>
-          <h3>${item.title}</h3>
-          <p>${item.category}</p>
-        `;
+
+        const thumb = document.createElement('div');
+        thumb.className = 'thumb';
+
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.title;
+        img.loading = 'lazy';
+        attachImageFallback(img, item);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = item.title;
+
+        const p = document.createElement('p');
+        p.textContent = item.category;
+
+        thumb.appendChild(img);
+        card.appendChild(thumb);
+        card.appendChild(h3);
+        card.appendChild(p);
         card.addEventListener('click', () => openModal(index));
         gridEl.appendChild(card);
       });
@@ -128,6 +188,7 @@
         thumbImg.src = item.src;
         thumbImg.alt = item.title;
         thumbImg.className = index === currentIndex ? 'active' : '';
+        attachImageFallback(thumbImg, item);
         thumbImg.addEventListener('click', () => updateModal(index));
         thumbStrip.appendChild(thumbImg);
       });
@@ -138,6 +199,7 @@
       const item = artworks[currentIndex];
       modalImg.src = item.src;
       modalImg.alt = item.title;
+      attachImageFallback(modalImg, item);
       modalTitle.textContent = item.title;
       modalCounter.textContent = `${currentIndex + 1} / ${artworks.length}`;
 
