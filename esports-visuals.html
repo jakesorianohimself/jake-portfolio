@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esports Posters &amp; Visuals | Christan Jake Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="purple-banner subpage-banner">
+    <div class="navbar">
+      <a href="index.html" class="logo subpage-logo">CHRISTAN JAKE PORTFOLIO</a>
+      <nav>
+        <a href="index.html#about">About</a>
+        <a href="index.html#resume">Resume</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#work">Gallery</a>
+        <a href="index.html#contact">Contact</a>
+        <button type="button" id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="Toggle Dark and Light Mode">
+          <span class="switch-knob"></span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="hero-content subpage-hero">
+      <span class="team-highlight">ESPORTS POSTERS &amp; VISUALS</span>
+      <h1 class="display-title">
+        <span class="line-top">Hero, Character</span>
+        <span class="line-bottom">&amp; Events</span>
+      </h1>
+    </div>
+  </header>
+
+  <main class="portfolio">
+    <div id="esports-visuals-grid" class="grid"></div>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Artwork Title</h3>
+          <span id="modal-counter">1 / 6</span>
+        </div>
+        <button type="button" id="close-modal" class="close-btn" aria-label="Close gallery viewer">&times;</button>
+      </div>
+
+      <div class="modal-viewer">
+        <button type="button" id="prev-btn" class="nav-btn prev-btn" aria-label="Previous artwork">&lsaquo;</button>
+        <img id="modal-img" src="" alt="" />
+        <button type="button" id="next-btn" class="nav-btn next-btn" aria-label="Next artwork">&rsaquo;</button>
+      </div>
+
+      <div id="thumb-strip" class="thumb-strip"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Christan Jake Portfolio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('portfolio-theme');
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark-mode', isDark);
+      toggleBtn.setAttribute('aria-checked', String(isDark));
+    }
+
+    applyTheme(savedTheme === 'dark');
+
+    toggleBtn.addEventListener('click', () => {
+      const nextIsDark = !document.body.classList.contains('dark-mode');
+      applyTheme(nextIsDark);
+      localStorage.setItem('portfolio-theme', nextIsDark ? 'dark' : 'light');
+    });
+
+    const artworks = [
+      { title: 'LET THE WORLD SEE US', category: 'Esports Posters & Visuals · M7 World Championship', src: 'esports%20visuals/LET%20THE%20WORLD%20SEE%20US.jpg' },
+      { title: 'THUNDER FLASH SELENA', category: 'Esports Posters & Visuals · Tournament Poster', src: 'esports%20visuals/SELENA.jpg' },
+      { title: 'LIGHT CHASER BEATRIX', category: 'Esports Posters & Visuals · M4 Character Visual', src: 'esports%20visuals/BEATRIX_2.jpg' },
+      { title: 'BENEDETTA (V2)', category: 'Esports Posters & Visuals · Character Poster', src: 'esports%20visuals/BENEDETTA%20V2.jpg' },
+      { title: 'BENEDETTA · SECRET GALLERY', category: 'Esports Posters & Visuals · Character Visual', src: 'esports%20visuals/Benedetta.jpg' },
+      { title: 'HANABI', category: 'Esports Posters & Visuals · Character Visual', src: 'esports%20visuals/IMG_2848.JPG' }
+    ];
+
+    const gridEl = document.getElementById('esports-visuals-grid');
+    const modalEl = document.getElementById('lightbox-modal');
+    const backdropEl = document.getElementById('modal-backdrop');
+    const closeBtn = document.getElementById('close-modal');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const modalImg = document.getElementById('modal-img');
+    const modalTitle = document.getElementById('modal-title');
+    const modalCounter = document.getElementById('modal-counter');
+    const thumbStrip = document.getElementById('thumb-strip');
+
+    let currentIndex = 0;
+
+    function renderGrid() {
+      gridEl.innerHTML = '';
+      artworks.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'card clickable-card';
+        card.innerHTML = `
+          <div class="thumb">
+            <img src="${item.src}" alt="${item.title}" loading="lazy" />
+          </div>
+          <h3>${item.title}</h3>
+          <p>${item.category}</p>
+        `;
+        card.addEventListener('click', () => openModal(index));
+        gridEl.appendChild(card);
+      });
+    }
+
+    function renderThumbStrip() {
+      thumbStrip.innerHTML = '';
+      artworks.forEach((item, index) => {
+        const thumbImg = document.createElement('img');
+        thumbImg.src = item.src;
+        thumbImg.alt = item.title;
+        thumbImg.className = index === currentIndex ? 'active' : '';
+        thumbImg.addEventListener('click', () => updateModal(index));
+        thumbStrip.appendChild(thumbImg);
+      });
+    }
+
+    function updateModal(index) {
+      currentIndex = (index + artworks.length) % artworks.length;
+      const item = artworks[currentIndex];
+      modalImg.src = item.src;
+      modalImg.alt = item.title;
+      modalTitle.textContent = item.title;
+      modalCounter.textContent = `${currentIndex + 1} / ${artworks.length}`;
+
+      const thumbs = thumbStrip.querySelectorAll('img');
+      thumbs.forEach((img, idx) => {
+        img.classList.toggle('active', idx === currentIndex);
+        if (idx === currentIndex) {
+          img.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+    }
+
+    function openModal(index) {
+      updateModal(index);
+      renderThumbStrip();
+      modalEl.classList.add('open');
+      modalEl.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalEl.classList.remove('open');
+      modalEl.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    prevBtn.addEventListener('click', () => updateModal(currentIndex - 1));
+    nextBtn.addEventListener('click', () => updateModal(currentIndex + 1));
+    closeBtn.addEventListener('click', closeModal);
+    backdropEl.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', (e) => {
+      if (!modalEl.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') updateModal(currentIndex - 1);
+      if (e.key === 'ArrowRight') updateModal(currentIndex + 1);
+    });
+
+    renderGrid();
+  </script>
+
+</body>
+</html>
